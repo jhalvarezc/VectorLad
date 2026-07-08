@@ -1,3 +1,3 @@
-## 2024-06-14 - Interactive Icon Components and Form Labels
-**Learning:** Found multiple unlabelled icon buttons and dynamically mapped inputs without clear ID references.
-**Action:** Always map inputs directly with htmlFor/id. Wrap SVGs in buttons with aria-hidden=true and add localized text tooltips and ARIA labels for context.
+## 2024-07-08 - Accessible Nested Actions and Hover-Reveals
+**Learning:** Nesting interactive elements (like a delete button inside a clickable card) breaks ARIA rules and creates an inaccessible experience for keyboard and screen reader users. Additionally, using `opacity-0` for hover-revealed elements hides them completely from keyboard focus rings, making them invisible during keyboard navigation.
+**Action:** Apply the 'layered button' pattern for interactive cards: assign `role="group"` to the parent, use an absolutely-positioned transparent (`bg-transparent`, not `opacity-0`) `<button>` overlay for the primary action, apply `pointer-events-none` to inner decorative elements, and ensure nested actions use `focus-visible:opacity-100` along with focus styles to be visible and usable during keyboard navigation.
